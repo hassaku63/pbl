@@ -4,7 +4,7 @@
 
 Which [Backlog API v2](https://developer.nulab.com/docs/backlog/) endpoints python-backlog implements.
 
-The endpoint list (`docs/api_endpoints.json`) follows the official API reference, whose index was last checked on 2026-11-15. **147 of 152 endpoints (97%) have a dedicated method.** Any other endpoint can still be called with `BacklogAPI.invoke_method()`.
+The endpoint list (`docs/api_endpoints.json`) follows the official API reference, whose index was last checked on 2026-11-15. **148 of 152 endpoints (97%) have a dedicated method.** Any other endpoint can still be called with `BacklogAPI.invoke_method()`.
 
 | Group | Implemented |
 |---|---|
@@ -17,7 +17,7 @@ The endpoint list (`docs/api_endpoints.json`) follows the official API reference
 | [Projects](#projects) | 45 / 48 |
 | [Rate limit](#rate-limit) | 1 / 1 |
 | [Resolutions](#resolutions) | 1 / 1 |
-| [Space](#space) | 6 / 8 |
+| [Space](#space) | 7 / 8 |
 | [Stars](#stars) | 2 / 2 |
 | [Teams](#teams) | 3 / 3 |
 | [Users](#users) | 14 / 14 |
@@ -180,7 +180,7 @@ The endpoint list (`docs/api_endpoints.json`) follows the official API reference
 | GET | `space` | [Get Space](https://developer.nulab.com/docs/backlog/api/2/get-space/) | 2026-11-15 | `BacklogAPI.get_space()` |
 | GET | `space/activities` | [Get Recent Updates](https://developer.nulab.com/docs/backlog/api/2/get-recent-updates/) | 2026-11-15 | `Activity.list()` |
 | POST | `space/attachment` | [Post Attachment File](https://developer.nulab.com/docs/backlog/api/2/post-attachment-file/) | 2026-11-15 | `Attachment.upload()` |
-| GET | `space/diskUsage` | [Get Space Disk Usage](https://developer.nulab.com/docs/backlog/api/2/get-space-disk-usage/) | 2026-11-15 | — |
+| GET | `space/diskUsage` | [Get Space Disk Usage](https://developer.nulab.com/docs/backlog/api/2/get-space-disk-usage/) | 2026-12-05 | `BacklogAPI.get_space_disk_usage()` |
 | GET | `space/image` | [Get Space Logo](https://developer.nulab.com/docs/backlog/api/2/get-space-logo/) | 2026-11-15 | `BacklogAPI.get_space_image()` |
 | GET | `space/licence` | [Get Licence](https://developer.nulab.com/docs/backlog/api/2/get-licence/) | 2026-11-15 | `BacklogAPI.get_space_licence()` |
 | GET | `space/notification` | [Get Space Notification](https://developer.nulab.com/docs/backlog/api/2/get-space-notification/) | 2026-11-15 | `BacklogAPI.get_space_notification()` |

@@ -23,6 +23,7 @@ class TestSpace(unittest.TestCase):
             ("get_space", self.api.get_space, "space"),
             ("get_space_licence", self.api.get_space_licence, "space/licence"),
             ("get_space_notification", self.api.get_space_notification, "space/notification"),
+            ("get_space_disk_usage", self.api.get_space_disk_usage, "space/diskUsage"),
         ]
         for name, call, uri in cases:
             with self.subTest(name):
