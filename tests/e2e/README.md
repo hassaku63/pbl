@@ -35,7 +35,7 @@ In CI, `mask.py` registers the API key user's name, mail address and IDs with `:
 
 ## 4. Clean up what you create
 
-- Name every resource with `resource_name(label)`. This gives `pbl-e2e-<run id>-<label>`.
+- Name every resource with `resource_name(label)`. This gives `pbl-e2e-<run tag>-<label>`, where the run tag is the run ID in base 36. Some names are limited to 20 characters (statuses), so keep `label` short there: the prefix and run tag take up to 18 characters.
 - Delete what the test creates in `try` / `finally`.
 - `test_00_cleanup.py` runs first and deletes leftovers of earlier runs: names with the `pbl-e2e-` prefix created more than an hour ago. Extend it when you add a new kind of resource.
 - Do not trigger notifications: do not pass `notifiedUserId[]`, and pass `mailNotify=False` where the API has it.

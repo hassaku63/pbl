@@ -45,15 +45,20 @@ class TestIssueRoundTrip(unittest.TestCase):
             updated = self.api.issue.update(key, description="updated by the e2e test")
             check.field_equals(updated, "description", "updated by the e2e test", what="issue.update()")
 
+            # The update above is recorded as a comment (its change log) too: count from here.
+            baseline = self.api.issue.count_comments(key)
+            check.is_count(baseline, what="issue.count_comments()")
+            baseline = baseline["count"]
+
             comment = self.api.issue.add_comment(key, "e2e comment")
             check.field_type(comment, "id", int, what="issue.add_comment()")
             check.field_equals(self.api.issue.get_comment(key, comment["id"]), "content", "e2e comment", what="issue.get_comment()")
             edited = self.api.issue.update_comment(key, comment["id"], "e2e comment (edited)")
             check.field_equals(edited, "content", "e2e comment (edited)", what="issue.update_comment()")
             check.contains_id(self.api.issue.get_comments(key), comment["id"], what="issue.get_comments()")
-            check.is_count(self.api.issue.count_comments(key), what="issue.count_comments()", expected=1)
+            check.is_count(self.api.issue.count_comments(key), what="issue.count_comments()", expected=baseline + 1)
             self.api.issue.delete_comment(key, comment["id"])
-            check.is_count(self.api.issue.count_comments(key), what="issue.count_comments()", expected=0)
+            check.is_count(self.api.issue.count_comments(key), what="issue.count_comments()", expected=baseline)
             check.is_list(self.api.issue.list_participants(key), what="issue.list_participants()", min_length=1, item_keys=("id",))
         finally:
             self.api.issue.delete(issue["issueKey"])
@@ -229,7 +234,7 @@ class TestVersionAndStatusRoundTrip(unittest.TestCase):
         statuses = self.api.project.list_statuses(PROJECT_KEY)
         check.is_list(statuses, what="project.list_statuses()", min_length=1, item_keys=("id",))
         substitute = statuses[0]["id"]
-        name = resource_name("status")
+        name = resource_name("st")  # status names are limited to 20 characters
 
         status = self.api.project.add_status(PROJECT_KEY, name, "#3b9dbd")
         try:
@@ -244,8 +249,10 @@ class TestVersionAndStatusRoundTrip(unittest.TestCase):
 
 @requires_write
 class TestWebhookRoundTrip(unittest.TestCase):
-    # The hook URL uses the reserved .invalid domain, so Backlog can never deliver an event anywhere.
-    HOOK_URL = "https://pbl-e2e.invalid/hook"
+    # Backlog rejects reserved TLDs such as .invalid ("err.invalid.url"), so use example.com, which IANA
+    # reserves for documentation. The webhook only notifies "issue added" (activity type 1), and no issue is
+    # added while it exists.
+    HOOK_URL = "https://example.com/pbl-e2e-hook"
 
     def test_webhook(self):
         api = client()

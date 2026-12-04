@@ -43,15 +43,30 @@ requires_local_admin = unittest.skipUnless(
 # Every resource a test creates is named with this prefix, so leftovers can be found and deleted.
 PREFIX = "pbl-e2e-"
 RUN_ID = os.environ.get("GITHUB_RUN_ID") or datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+
+
+def _base36(number):
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    text = ""
+    while True:
+        number, remainder = divmod(number, 36)
+        text = digits[remainder] + text
+        if number == 0:
+            return text
+
+
+# RUN_ID in base 36, to keep names short: some names are limited to 20 characters (e.g. statuses).
+# A GitHub run ID (11 digits) becomes 7 characters, a local timestamp (14 digits) 9.
+RUN_TAG = _base36(int(RUN_ID)) if RUN_ID.isdigit() else RUN_ID
 # Leftovers older than this are deleted by the cleanup tests (younger ones may belong to a run in progress).
 LEFTOVER_AGE = datetime.timedelta(hours=1)
 
 
 def resource_name(label):
     """
-    Name for a resource created by a test, e.g. "pbl-e2e-123456-issue".
+    Name for a resource created by a test, e.g. "pbl-e2e-lspc7x1-issue".
     """
-    return "{}{}-{}".format(PREFIX, RUN_ID, label)
+    return "{}{}-{}".format(PREFIX, RUN_TAG, label)
 
 
 def is_previous_run(name):
@@ -59,7 +74,7 @@ def is_previous_run(name):
     Whether a resource name was created by another (earlier) run, for resources without a creation time.
     Runs never overlap in CI (the workflow uses a concurrency group).
     """
-    return isinstance(name, str) and name.startswith(PREFIX) and not name.startswith("{}{}-".format(PREFIX, RUN_ID))
+    return isinstance(name, str) and name.startswith(PREFIX) and not name.startswith("{}{}-".format(PREFIX, RUN_TAG))
 
 
 def is_leftover(name, created, now=None):

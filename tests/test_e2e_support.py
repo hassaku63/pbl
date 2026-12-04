@@ -63,6 +63,16 @@ class TestNamingAndLeftovers(unittest.TestCase):
         self.assertTrue(resource_name("issue").startswith(PREFIX))
         self.assertTrue(resource_name("issue").endswith("-issue"))
 
+    def test_run_tag_keeps_names_short(self):
+        from tests.e2e.support import _base36
+        self.assertEqual("0", _base36(0))
+        self.assertEqual("z", _base36(35))
+        self.assertEqual("10", _base36(36))
+        # Status names are limited to 20 characters: a GitHub run ID and a local timestamp both fit.
+        for run_id in (99999999999, 99991231235959):
+            with self.subTest(run_id=run_id):
+                self.assertLessEqual(len("{}{}-st".format(PREFIX, _base36(run_id))), 20)
+
     def test_is_leftover(self):
         now = datetime.datetime(2026, 11, 16, 12, 0, tzinfo=datetime.timezone.utc)
         self.assertTrue(is_leftover(PREFIX + "1-issue", "2026-11-16T10:00:00Z", now=now))
