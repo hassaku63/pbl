@@ -168,10 +168,12 @@ class Document(object):
 
         :param documentId: (str) document ID
         :param tagNames: (str or list of str) tag name(s) to remove
-        :return: the API response
+        :return: None. The API returns an empty body (the parsed JSON is returned if it ever sends one)
         """
         _uri = "documents/{document_id}/tags".format(document_id=documentId)
 
         resp = self.api.invoke_method("DELETE", _uri, request_param={"tagNames[]": tagNames})
 
+        if not resp.content:
+            return None
         return resp.json()
