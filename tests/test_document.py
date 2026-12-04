@@ -53,6 +53,14 @@ class TestDocument(unittest.TestCase):
                 self.assertEqual({"called": name}, result)
 
     @fake_http.activate
+    def test_remove_tags_with_empty_response(self):
+        # The real API answers DELETE documents/:documentId/tags with an empty body.
+        fake_http.add(fake_http.DELETE, API_ENDPOINT.format(space=self.space, uri="documents/{}/tags".format(DOC)), body="")
+
+        self.assertIsNone(self.api.document.remove_tags(DOC, ["a", "b"]))
+        self.assertEqual({"tagNames[]": ["a", "b"]}, parse_qs(fake_http.last_request().body.decode()))
+
+    @fake_http.activate
     def test_get_attachment(self):
         fake_http.add(
             fake_http.GET,
