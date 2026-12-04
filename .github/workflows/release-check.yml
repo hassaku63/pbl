@@ -3,12 +3,16 @@ name: Release check
 # Tells on each pull request whether merging it releases a new version, and fails when the
 # VERSION change cannot be released.
 #
-# Security: this workflow uses pull_request_target so that it can comment on pull requests from
-# forks. It must never check out or run code from the pull request. It only reads the list of
-# changed files and the VERSION file through the GitHub API, and treats them as data.
+# Security: this workflow uses pull_request, not pull_request_target. GitHub blocks pull_request_target on
+# public repositories by default since 2026-12-02, and this workflow needs no secrets. It never checks out or
+# runs code from the pull request: it only reads the list of changed files and the VERSION file through the
+# GitHub API, and treats them as data.
+#
+# The GITHUB_TOKEN of a pull request from a fork is read-only, so for those the result is written to the job
+# summary instead of a pull request comment. The check itself (pass / fail) works for every pull request.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, closed]
 
 permissions:
@@ -93,6 +97,7 @@ jobs:
           STATUS: ${{ steps.inspect.outputs.status }}
           BASE_VERSION: ${{ steps.inspect.outputs.base_version }}
           HEAD_VERSION: ${{ steps.inspect.outputs.head_version }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
           PROBLEM: ${{ steps.inspect.outputs.problem }}
           DOCS_REMINDER: ${{ steps.inspect.outputs.docs_reminder }}
           CHANGELOG_REMINDER: ${{ steps.inspect.outputs.changelog_reminder }}
@@ -151,6 +156,14 @@ jobs:
               echo
               echo "<sub>This comment is updated automatically and will be marked as outdated when the pull request is closed.</sub>"
             } > body.md
+          fi
+
+          if [ "$ACTION" != "closed" ]; then
+            grep -vF "$marker" body.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$FROM_FORK" = "true" ]; then
+            echo "::notice::Pull request from a fork: the token cannot comment, so the result is in the job summary."
+            exit 0
           fi
 
           if [ -n "$comment_id" ]; then
