@@ -1,7 +1,10 @@
 # coding: utf-8
 
 import warnings
+from urllib.parse import urljoin
 
+from backlog._http import REDIRECT_STATUSES
+from backlog.errors import BacklogAPIError
 from backlog.wiki import _filename_from_response
 
 _USER_MANAGEMENT_DEPRECATION = (
@@ -51,10 +54,20 @@ class User(object):
         """
         https://developer.nulab.com/docs/backlog/api/2/get-user-icon/
 
-        :param userId: (int) user ID
-        :return: dict with "name" (file name) and "data" (the user icon as bytes)
+        The API redirects (303) to the Nulab account service for users whose icon is stored there.
+        The redirect is followed without the API key or access token.
+
+        :param userId: (int) user ID (the numeric "id", not the login ID "userId")
+        :return: dict with "name" (file name, or None when the server sends none) and "data" (the user icon as bytes)
         """
-        resp = self.api.invoke_method("GET", "users/{user_id}/icon".format(user_id=userId))
+        _uri = "users/{user_id}/icon".format(user_id=userId)
+        try:
+            resp = self.api.invoke_method("GET", _uri)
+        except BacklogAPIError as e:
+            location = e.response.headers.get("Location")
+            if e.status_code not in REDIRECT_STATUSES or not location:
+                raise
+            resp = self.api._download_redirected(urljoin(self.api.base_url + _uri, location))
 
         return {"name": _filename_from_response(resp), "data": resp.content}
 
