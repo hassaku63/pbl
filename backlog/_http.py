@@ -17,6 +17,10 @@ import uuid
 from email.message import Message
 
 
+# Status codes of redirects (see BacklogAPI._download_redirected).
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+
+
 class Response(object):
     """
     HTTP response returned by :meth:`backlog.base.BaseAPI.invoke_method`.
@@ -122,8 +126,9 @@ def _quote(value):
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     """
-    Do not follow redirects. The Backlog API does not redirect, and following a redirect would
-    forward the API key header to wherever the redirect points.
+    Do not follow redirects: following one would forward the API key header to wherever it points.
+    The few endpoints that redirect (e.g. Get User Icon, to the Nulab account service) follow the
+    redirect themselves without credentials, see BacklogAPI._download_redirected().
     """
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):

@@ -2,6 +2,7 @@
 
 import re
 import time
+from urllib.parse import urljoin, urlsplit
 from backlog import _http
 from backlog._http import Response  # noqa: F401  (re-exported for type references)
 from backlog.errors import (  # noqa: F401  (re-exported: these were defined here before 0.19.0)
@@ -320,6 +321,30 @@ class BacklogAPI(BaseAPI):
                     attempt += 1
                     continue
             return self._raise_for_status(resp)
+
+    def _download_redirected(self, url, max_redirects=5):
+        """
+        GET a file that an API endpoint redirected to, for example a user icon that is served by the
+        Nulab account service (apps.nulab.com). The request carries no API key or access token, so
+        credentials never leave the Backlog host. Only HTTPS URLs are followed.
+
+        :param url: the absolute URL from the Location header
+        :return: the :class:`backlog._http.Response` of the file
+        """
+        for _ in range(max_redirects + 1):
+            if urlsplit(url).scheme != "https":
+                raise BacklogError("Refusing to follow a redirect to a non-HTTPS URL")
+            try:
+                resp = _http.request("GET", url, timeout=self.timeout)
+            except OSError as e:
+                # The URL may identify a person (e.g. a Nulab account), so it is not put in the message.
+                raise BacklogConnectionError("Failed to download the redirected file: {error}".format(error=e)) from e
+            location = resp.headers.get("Location")
+            if resp.status_code in _http.REDIRECT_STATUSES and location:
+                url = urljoin(url, location)
+                continue
+            return self._raise_for_status(resp)
+        raise BacklogError("Too many redirects")
 
     def get(self, method, uri, query_param, request_param, headers, **kwargs):
         return self._send("GET", uri, query_param, None, headers, **kwargs)
