@@ -1,6 +1,6 @@
 # coding: utf-8
 """
-Tests for the project, user and team icons, and the administrators and teams of a project.
+Tests for the project, user and team icons, the administrators and teams of a project, and its disk usage.
 """
 
 import json
@@ -45,6 +45,7 @@ class TestProjectMembers(unittest.TestCase):
         cases = [
             ("list_administrators", lambda: p.list_administrators("TEST"), "projects/TEST/administrators"),
             ("list_teams", lambda: p.list_teams(1), "projects/1/teams"),
+            ("get_disk_usage", lambda: p.get_disk_usage("TEST"), "projects/TEST/diskUsage"),
         ]
         for name, call, uri in cases:
             with self.subTest(name):

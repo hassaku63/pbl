@@ -517,6 +517,22 @@ class Project(object):
 
         return resp.json()
 
+    def get_disk_usage(self, projectIdOrKey):
+        """
+        https://developer.nulab.com/docs/backlog/api/2/get-project-disk-usage/
+
+        Requires administrator rights.
+
+        :param projectIdOrKey: Project ID or Project Key
+        :return: the disk usage of the project in bytes, per kind of data
+            ({"projectId", "issue", "wiki", "document", "file", "subversion", "git", "gitLFS"})
+        """
+        _uri = "projects/{project_id_or_key}/diskUsage".format(project_id_or_key=projectIdOrKey)
+
+        resp = self.api.invoke_method("GET", _uri)
+
+        return resp.json()
+
     def list_shared_files(self, projectIdOrKey, path="", order=None, offset=None, count=None):
         """
         https://developer.nulab.com/docs/backlog/api/2/get-list-of-shared-files/

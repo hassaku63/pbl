@@ -136,6 +136,15 @@ class TestProjectRead(unittest.TestCase):
         if teams:
             check.field_type(self.api.team.get_icon(teams[0]["id"]), "data", bytes, what="team.get_icon()")
 
+    def test_disk_usage(self):
+        # Space administrators only: skipped with the key of a normal user.
+        try:
+            usage = self.api.project.get_disk_usage(PROJECT_KEY)
+        except BacklogForbiddenError:
+            self.skipTest("The API key is not a space administrator")
+        check.field_equals(usage, "projectId", self.project["id"], what="project.get_disk_usage()")
+        check.field_type(usage, "issue", int, what="project.get_disk_usage()")
+
     def test_shared_files(self):
         if not self.project.get("useFileSharing"):
             self.skipTest("File sharing is disabled in the project")
