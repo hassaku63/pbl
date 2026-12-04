@@ -29,6 +29,19 @@ class Team(object):
 
         return resp.json()
 
+    def get(self, teamId):
+        """
+        https://developer.nulab.com/docs/backlog/api/2/get-team/
+
+        Requires administrator rights.
+
+        :param teamId: (int) team ID
+        :return: the team, with its members
+        """
+        resp = self.api.invoke_method("GET", "teams/{team_id}".format(team_id=teamId))
+
+        return resp.json()
+
     def get_icon(self, teamId):
         """
         https://developer.nulab.com/docs/backlog/api/2/get-team-icon/

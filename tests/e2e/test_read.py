@@ -6,7 +6,7 @@ the minimal structure each test needs. Assertions follow tests/e2e/README.md.
 
 import unittest
 
-from backlog.base import BacklogError
+from backlog.base import BacklogError, BacklogForbiddenError
 from tests.e2e import assertions as check
 from tests.e2e.support import PROJECT_KEY, SPACE, client, requires_project, requires_space
 
@@ -68,6 +68,19 @@ class TestSpaceRead(unittest.TestCase):
 
     def test_rate_limit(self):
         check.has_keys(self.api.get_rate_limit(), "rateLimit", what="get_rate_limit()")
+
+    def test_team(self):
+        # Space administrators only: skipped with the key of a normal user.
+        try:
+            teams = self.api.team.list(count=1)
+            check.is_list(teams, what="team.list()", item_keys=("id",))
+            if not teams:
+                self.skipTest("The space has no teams")
+            team = self.api.team.get(teams[0]["id"])
+        except BacklogForbiddenError:
+            self.skipTest("The API key is not a space administrator")
+        check.field_equals(team, "id", teams[0]["id"], what="team.get()")
+        check.is_list(team.get("members"), what="team.get()['members']", item_keys=("id",))
 
     def test_priorities_and_resolutions(self):
         check.is_list(self.api.priority.list(), what="priority.list()", min_length=1, item_keys=("id", "name"))

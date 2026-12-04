@@ -1,6 +1,6 @@
 # coding: utf-8
 """
-Tests for adding and removing the users and teams of a project, and the team list of the space.
+Tests for adding and removing the users and teams of a project, and the teams of the space.
 """
 
 import json
@@ -29,6 +29,7 @@ class TestProjectMembers(unittest.TestCase):
             ("team.list", lambda: self.api.team.list(order="asc", offset=20, count=10), "GET", "teams",
              {"order": ["asc"], "offset": ["20"], "count": ["10"]}, {}),
             ("team.list (defaults)", lambda: self.api.team.list(), "GET", "teams", {}, {}),
+            ("team.get", lambda: self.api.team.get(3), "GET", "teams/3", {}, {}),
         ]
         for name, call, method, uri, query, form in cases:
             with self.subTest(name):

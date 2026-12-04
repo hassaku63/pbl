@@ -4,7 +4,7 @@
 
 Which [Backlog API v2](https://developer.nulab.com/docs/backlog/) endpoints python-backlog implements.
 
-The endpoint list (`docs/api_endpoints.json`) follows the official API reference, whose index was last checked on 2026-11-15. **145 of 152 endpoints (95%) have a dedicated method.** Any other endpoint can still be called with `BacklogAPI.invoke_method()`.
+The endpoint list (`docs/api_endpoints.json`) follows the official API reference, whose index was last checked on 2026-11-15. **146 of 152 endpoints (96%) have a dedicated method.** Any other endpoint can still be called with `BacklogAPI.invoke_method()`.
 
 | Group | Implemented |
 |---|---|
@@ -19,7 +19,7 @@ The endpoint list (`docs/api_endpoints.json`) follows the official API reference
 | [Resolutions](#resolutions) | 1 / 1 |
 | [Space](#space) | 6 / 8 |
 | [Stars](#stars) | 2 / 2 |
-| [Teams](#teams) | 2 / 3 |
+| [Teams](#teams) | 3 / 3 |
 | [Users](#users) | 14 / 14 |
 | [Watching](#watching) | 5 / 5 |
 | [Wiki](#wiki) | 16 / 16 |
@@ -198,7 +198,7 @@ The endpoint list (`docs/api_endpoints.json`) follows the official API reference
 | Method | Path | API | Last accessed | python-backlog |
 |---|---|---|---|---|
 | GET | `teams` | [Get List of Teams](https://developer.nulab.com/docs/backlog/api/2/get-list-of-teams/) | 2026-11-15 | `Team.list()` |
-| GET | `teams/:teamId` | [Get Team](https://developer.nulab.com/docs/backlog/api/2/get-team/) | 2026-11-15 | — |
+| GET | `teams/:teamId` | [Get Team](https://developer.nulab.com/docs/backlog/api/2/get-team/) | 2026-12-05 | `Team.get()` |
 | GET | `teams/:teamId/icon` | [Get Team Icon](https://developer.nulab.com/docs/backlog/api/2/get-team-icon/) | 2026-11-15 | `Team.get_icon()` |
 
 ## Users
