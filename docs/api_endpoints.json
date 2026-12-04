@@ -428,7 +428,7 @@
       "path": "/api/v2/projects/:projectIdOrKey/diskUsage",
       "title": "Get Project Disk Usage",
       "url": "https://developer.nulab.com/docs/backlog/api/2/get-project-disk-usage/",
-      "last_accessed": "2026-11-15"
+      "last_accessed": "2026-12-05"
     },
     {
       "method": "GET",
