@@ -263,6 +263,18 @@ class BacklogAPI(BaseAPI):
         resp = self.invoke_method("GET", "space/image")
         return {"name": _filename_from_response(resp), "data": resp.content}
 
+    def get_space_disk_usage(self):
+        """
+        https://developer.nulab.com/docs/backlog/api/2/get-space-disk-usage/
+
+        Requires administrator rights.
+
+        :return: the capacity and disk usage of the space in bytes: "capacity", the usage per kind of data
+            ("issue", "wiki", "file", "subversion", "git", "gitLFS"), and "details", the usage of each project
+        """
+        resp = self.invoke_method("GET", "space/diskUsage")
+        return resp.json()
+
     @staticmethod
     def _raise_for_status(resp):
         if resp.status_code // 100 == 2:

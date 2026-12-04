@@ -66,6 +66,15 @@ class TestSpaceRead(unittest.TestCase):
         check.has_keys(self.api.get_space_notification(), "content", what="get_space_notification()")
         check.field_type(self.api.get_space_image(), "data", bytes, what="get_space_image()")
 
+    def test_space_disk_usage(self):
+        # Space administrators only: skipped with the key of a normal user.
+        try:
+            usage = self.api.get_space_disk_usage()
+        except BacklogForbiddenError:
+            self.skipTest("The API key is not a space administrator")
+        check.field_type(usage, "capacity", int, what="get_space_disk_usage()")
+        check.is_list(usage.get("details"), what="get_space_disk_usage()['details']", item_keys=("projectId",))
+
     def test_rate_limit(self):
         check.has_keys(self.api.get_rate_limit(), "rateLimit", what="get_rate_limit()")
 
