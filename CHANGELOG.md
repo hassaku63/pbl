@@ -16,6 +16,19 @@ Versions with breaking changes start with a **⚠ Breaking changes** section tha
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-04
+
+### Added
+
+- `Team.get()`: a team with its members ([#106](https://github.com/hassaku63/pbl/pull/106)).
+- Disk usage: `Project.get_disk_usage()` for a project and `BacklogAPI.get_space_disk_usage()` for the space, with the capacity and the usage of each project ([#108](https://github.com/hassaku63/pbl/pull/108), [#109](https://github.com/hassaku63/pbl/pull/109)). Like `Team.get()`, they require space administrator rights.
+- A changelog for package users: `CHANGELOG.md`, linked from PyPI ("Changelog") and included in the source distribution ([#102](https://github.com/hassaku63/pbl/pull/102)).
+
+### Fixed
+
+- `Document.remove_tags()` no longer raises `JSONDecodeError` after removing the tags. The API returns an empty body, and the method now returns `None` ([#110](https://github.com/hassaku63/pbl/pull/110)).
+- `User.get_icon()` works for users whose icon is stored in their Nulab account. The API redirects such requests to the Nulab account service (`apps.nulab.com`); the method follows the redirect over HTTPS without sending the API key or access token. Other methods still never follow redirects ([#112](https://github.com/hassaku63/pbl/pull/112)).
+
 ## [0.19.0] - 2026-11-16
 
 ### Added
@@ -184,9 +197,10 @@ The last release before this changelog was started. It republishes 0.7.3 without
 
 ## Internal
 
-Changes that do not affect package users are not listed per version. Since 0.7.4 they include: hardened CI and release workflows with automatic releases when `VERSION` changes ([#45](https://github.com/hassaku63/pbl/pull/45), [#53](https://github.com/hassaku63/pbl/pull/53), [#54](https://github.com/hassaku63/pbl/pull/54), [#90](https://github.com/hassaku63/pbl/pull/90)), ruff instead of flake8 ([#59](https://github.com/hassaku63/pbl/pull/59)), test and tooling cleanups ([#56](https://github.com/hassaku63/pbl/pull/56), [#57](https://github.com/hassaku63/pbl/pull/57)), the generated API coverage document and the record of removed endpoints ([#64](https://github.com/hassaku63/pbl/pull/64), [#96](https://github.com/hassaku63/pbl/pull/96)), and opt-in end-to-end tests ([#63](https://github.com/hassaku63/pbl/pull/63), [#72](https://github.com/hassaku63/pbl/pull/72), [#75](https://github.com/hassaku63/pbl/pull/75), [#79](https://github.com/hassaku63/pbl/pull/79), [#80](https://github.com/hassaku63/pbl/pull/80), [#82](https://github.com/hassaku63/pbl/pull/82)).
+Changes that do not affect package users are not listed per version. Since 0.7.4 they include: hardened CI and release workflows with automatic releases when `VERSION` changes ([#45](https://github.com/hassaku63/pbl/pull/45), [#53](https://github.com/hassaku63/pbl/pull/53), [#54](https://github.com/hassaku63/pbl/pull/54), [#90](https://github.com/hassaku63/pbl/pull/90)), ruff instead of flake8 ([#59](https://github.com/hassaku63/pbl/pull/59)), test and tooling cleanups ([#56](https://github.com/hassaku63/pbl/pull/56), [#57](https://github.com/hassaku63/pbl/pull/57)), the generated API coverage document and the record of removed endpoints ([#64](https://github.com/hassaku63/pbl/pull/64), [#96](https://github.com/hassaku63/pbl/pull/96)), and opt-in end-to-end tests ([#63](https://github.com/hassaku63/pbl/pull/63), [#72](https://github.com/hassaku63/pbl/pull/72), [#75](https://github.com/hassaku63/pbl/pull/75), [#79](https://github.com/hassaku63/pbl/pull/79), [#80](https://github.com/hassaku63/pbl/pull/80), [#82](https://github.com/hassaku63/pbl/pull/82)). For 0.20.0: the changelog process and its CI check ([#103](https://github.com/hassaku63/pbl/pull/103), [#104](https://github.com/hassaku63/pbl/pull/104), [#105](https://github.com/hassaku63/pbl/pull/105)), the Release check moved from `pull_request_target` to `pull_request` after GitHub started blocking `pull_request_target` on public repositories ([#107](https://github.com/hassaku63/pbl/pull/107)), and fixes to the end-to-end tests found by the first runs against a real space ([#111](https://github.com/hassaku63/pbl/pull/111)).
 
-[Unreleased]: https://github.com/hassaku63/pbl/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/hassaku63/pbl/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/hassaku63/pbl/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/hassaku63/pbl/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/hassaku63/pbl/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/hassaku63/pbl/compare/v0.16.0...v0.17.0
