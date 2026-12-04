@@ -39,7 +39,7 @@ There are three tiers:
 | A | space administrator operations, real personal data, external side effects | locally only: `python scripts/e2e_local.py` |
 
 - Requests are throttled (`BACKLOG_E2E_INTERVAL`, default 1 second) to stay well below the rate limits of the free plan.
-- Every resource a test creates is named `pbl-e2e-<run id>-...`. `tests/e2e/test_00_cleanup.py` deletes leftovers of earlier runs.
+- Every resource a test creates is named `pbl-e2e-<run tag>-...`, where the run tag is the run ID in base 36. `tests/e2e/test_00_cleanup.py` deletes leftovers of earlier runs.
 - Tier A never runs in CI: `tests/e2e/support.py` refuses to load with `BACKLOG_E2E_ADMIN=1` in CI, and `scripts/e2e_local.py` refuses to start there. The script asks for confirmation and writes `e2e-report.md` (results and endpoints only, no response data) to share in an issue or pull request.
 
 ### Setting up the space and the GitHub environment
